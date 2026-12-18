@@ -1,39 +1,9 @@
 const byId = id => document.getElementById(id);
 const materials = [
-  { name: 'Textured stone', photo: 'stone', alt: 'Stone washbasin against warm wooden cabinetry', text: 'The irregular edge of a carved basin brings the grain of the stone into focus. Warm timber sets off its cooler, mineral tones.' },
-  { name: 'Veined marble', photo: 'marble', alt: 'Marble vanity under soft ambient lighting', text: 'Fine veins draw the eye across a continuous slab. Gentle side lighting picks up the shifts between ivory and grey.' },
-  { name: 'Porcelain tones', photo: 'porcelain', alt: 'Interior passage finished in pale stone-look tiles', text: 'A pale, stone-like pattern runs from tile to tile. Narrow joints give the passage a quiet, continuous rhythm.' }
+  {name:'Veined marble',photo:'veined-dining',alt:'Dining room with a pale veined backsplash and walnut cabinetry',text:'A broad sweep of pale veining runs behind the dining table. Walnut cabinetry draws out the warmer tones in the stone.'},
+  {name:'Woven neutrals',photo:'woven-suite',alt:'Cream bedroom with woven flooring, linen and a vaulted ceiling',text:'Woven texture underfoot gives a light room depth. Ivory linen and warm timber carry the same palette through the space.'},
+  {name:'Sculpted relief',photo:'relief-suite',alt:'Softly lit bedroom with a geometric relief wall in cream',text:'Angled planes catch the light differently across the wall. Quiet fabrics keep attention on the change from light to shadow.'}
 ];
-const slides = [
-  ['rug-interior.jpg','Rugs for a distinctive atmosphere','','Woven textures'],
-  ['marble.webp','Lines in','marble.','Veined marble'],
-  ['porcelain.webp','Light on','porcelain.','Porcelain tones']
-];
-let current = 0;
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer;
-function showSlide(index) {
-  current = (index + slides.length) % slides.length;
-  const [photo, first, second, label] = slides[current];
-  document.querySelector('.scene').style.backgroundImage = 'url(images/' + photo + ')';
-  const emphasis = document.createElement('em');
-  emphasis.textContent = second;
-  byId('title').replaceChildren(first);
-  if (second) byId('title').append(document.createElement('br'), emphasis);
-  byId('label').textContent = label;
-  byId('counter').textContent = '0' + (current + 1) + ' / 03';
-}
-function schedule() {
-  clearInterval(timer);
-  if (!paused && !document.hidden && !document.querySelector('dialog[open]')) timer = setInterval(() => showSlide(current + 1), 8500);
-  byId('pause').innerHTML = icon(paused ? 'play' : 'pause');
-  byId('pause').setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
-}
-byId('pause').onclick = () => { paused = !paused; schedule(); };
-byId('next').onclick = () => { showSlide(current + 1); schedule(); };
-byId('prev').onclick = () => { showSlide(current - 1); schedule(); };
-document.addEventListener('visibilitychange', schedule);
-schedule();
 function openMaterial(item) {
   if (byId('navigation').open) byId('navigation').close();
   byId('detailTitle').textContent = item.name;
@@ -41,7 +11,7 @@ function openMaterial(item) {
   byId('detailImage').src = 'images/' + item.photo + '.webp';
   byId('detailImage').alt = item.alt;
   byId('detail').showModal();
-  schedule();
+ 
 }
 for (const item of materials) {
   const card = document.createElement('button');
@@ -63,9 +33,9 @@ function search() {
   if (!matches.length) byId('results').textContent = 'No matching finishes.';
 }
 byId('search').oninput = search;
-byId('openMenu').onclick = () => { byId('search').value = ''; search(); byId('navigation').showModal(); schedule(); };
+byId('openMenu').onclick = () => { byId('search').value = ''; search(); byId('navigation').showModal(); };
 document.querySelectorAll('[data-close], #navigation nav a').forEach(el => el.addEventListener('click', () => el.closest('dialog').close()));
-document.querySelectorAll('dialog').forEach(el => el.addEventListener('close', schedule));
+
 const header = document.querySelector('header');
 function updateHeader() {
   header.classList.toggle('solid', byId('top').getBoundingClientRect().bottom <= header.offsetHeight);
@@ -131,5 +101,11 @@ byId('headerSearch').addEventListener('submit', event => {
   search();
   byId('navigation').showModal();
   byId('search').focus();
-  schedule();
+ 
+});
+document.querySelectorAll('[data-project]').forEach(link => {
+  link.addEventListener('click', () => {
+    byId('space').value = link.dataset.project;
+    byId('prepared').hidden = true;
+  });
 });

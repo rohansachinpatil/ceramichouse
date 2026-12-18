@@ -5,6 +5,11 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.from('.feature > *', {opacity:0,y:22,stagger:.12,duration:.8,ease:'power2.out'});
   gsap.to('.scene', {yPercent:14,scale:1.1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.fromTo('.shop-intro img',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'#shop',start:'top bottom',end:'bottom top',scrub:true}});
+  document.querySelectorAll('.setting').forEach(panel => {
+    const trigger = {trigger:panel, start:'top bottom', end:'bottom top', scrub:true};
+    gsap.fromTo(panel.querySelector('img'), {yPercent:-5,scale:1.12}, {yPercent:5,scale:1.12,ease:'none',scrollTrigger:trigger});
+    gsap.fromTo(panel.querySelector('div'), {y:28}, {y:-16,ease:'none',scrollTrigger:trigger});
+  });
   document.querySelectorAll('.spread h2,.library .intro,.house>div,.footlinks').forEach(el => {
     gsap.from(el,{y:22,duration:.7,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%',once:true}});
   });
