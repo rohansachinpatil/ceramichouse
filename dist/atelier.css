@@ -9,3 +9,27 @@ footer{background:#121210}footer h2{font-size:clamp(55px,7.5vw,125px);margin-top
 @media(max-width:700px){header{gap:13px}.brand{margin-right:auto}.menu-layout{grid-template-columns:1fr;gap:22px;margin:14px 0 auto}.menu-layout>div:last-child{grid-row:1}#navigation nav a{font-size:clamp(29px,7.5vw,41px)}#navigation nav{margin:10px 0}#results{display:flex;flex-wrap:wrap;gap:0 12px}#results button{font-size:14px}.shop-intro{min-height:450px;height:78svh}.shop-intro>img{object-position:60% center}#products{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}#products article{flex:0 0 74%;scroll-snap-align:start}.footlinks{grid-template-columns:repeat(3,1fr);font-size:14px}.menu-bottom{padding-bottom:env(safe-area-inset-bottom)}}
 .masthead{display:block;padding:0;min-height:0;background:transparent;border:0;color:#191814}.utility,.mastrow{padding-inline:clamp(16px,4.2vw,75px);display:flex;align-items:center;justify-content:space-between}.utility{min-height:35px;background:#242522;color:#faf9f6;font-size:13px;letter-spacing:.015em}.utility i{color:#a7a195;font-style:normal;padding:0 5px}.utility>div,.mastactions{display:flex;align-items:center;gap:24px}.utility [lang]{font-size:12px;color:#cdc9c0}.mastrow{min-height:76px;background:rgba(248,246,240,.93);gap:clamp(14px,4vw,68px);border-bottom:1px solid #27231825}.masthead.solid .mastrow{background:#faf9f6}.mastrow .brand{white-space:nowrap;line-height:1;letter-spacing:-.055em}.mastrow .brand span{color:#8e684a}.mastactions{gap:8px}.mastactions a,.mastactions button,#headerSearch button{display:grid;place-content:center;position:relative;min-width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit}.mastactions svg{width:23px;height:23px}#bagCount{position:absolute;top:0;right:0;font-size:10px;line-height:15px;min-width:15px;text-align:center;border-radius:50%;background:#39352d;color:white}.masthead #headerSearch{display:flex;align-items:center;margin-left:auto;max-width:360px;width:32%;border-bottom:1px solid #6c675e}#headerSearch input{min-width:0;width:100%;font:inherit;color:inherit;border:0;background:transparent;padding:8px 0}#headerSearch input::placeholder{color:#5d5951}section,footer{scroll-margin-top:114px}
 @media(max-width:700px){.utility{min-height:30px;font-size:12px}.utility>div{gap:12px}.mastrow{min-height:61px;gap:4px}.mastrow .brand{font-size:clamp(22px,5.6vw,31px)}.mastactions{gap:0}.mastactions a,.mastactions button,.masthead #headerSearch button{min-width:39px;height:44px}.masthead #headerSearch{width:auto;border:0;margin-left:auto}.masthead #headerQuery{display:none}.mastrow .brand{margin-right:0}section,footer{scroll-margin-top:94px}}@media(max-width:360px){.utility [lang]{display:none}.utility>div{gap:8px}}
+
+/* Catalog typography and borderless navigation */
+.mastrow,.masthead.solid .mastrow{background:#fff;color:#000;border:0}
+.mastrow .brand,.panelhead strong{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:400;letter-spacing:-.055em;color:#000}
+.mastrow .brand span{color:inherit}
+.masthead #headerSearch,.hero-foot,.card span,.menu-bottom,.searchline,.footlinks,.base,.tones button,.bag-row,#products button,.cta,.enquire{border:0}
+.eyebrow b,.legend i{display:none}
+.library,#samples{color:#000;background:#fff}
+.library .intro h2,#samples h2{font-family:"Times New Roman",Times,serif;font-weight:400;font-size:clamp(24px,2.4vw,36px);line-height:1.12;letter-spacing:-.035em;text-transform:uppercase}
+.library .intro p,#samples .intro p{color:inherit}
+.card span,#products h3{font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.35;letter-spacing:0;text-transform:uppercase;color:#000}
+#products p{font:400 14px/1.35 Arial,Helvetica,sans-serif;color:#000}
+@media(max-width:700px){
+ .mastrow .brand{font-size:26px}
+ .library,#samples{padding:26px 17px 60px}
+ .library .intro,#samples .intro{margin:0 0 18px}
+ .library .intro h2,#samples h2{margin:0;font-size:24px}
+ .library .eyebrow,#samples .intro .eyebrow{display:none}
+ .library .intro p,#samples .intro p{font-size:14px;margin-top:8px}
+ .cards,#products{gap:13px}
+ .card,#products article{min-width:0;flex:0 0 57%}
+ .card img{aspect-ratio:0.85}
+ .card span,#products h3,#products p{font-size:13px}
+}
