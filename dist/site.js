@@ -124,3 +124,11 @@ byId('copy').onclick = async () => {
   }
 };
 
+byId('headerSearch').addEventListener('submit', event => {
+  event.preventDefault();
+  byId('search').value = byId('headerQuery').value.trim();
+  search();
+  byId('navigation').showModal();
+  byId('search').focus();
+  schedule();
+});
