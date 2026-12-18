@@ -25,7 +25,7 @@ function showSlide(index) {
 function schedule() {
   clearInterval(timer);
   if (!paused && !document.hidden && !document.querySelector('dialog[open]')) timer = setInterval(() => showSlide(current + 1), 8500);
-  byId('pause').textContent = paused ? '▶' : 'Ⅱ';
+  byId('pause').innerHTML = icon(paused ? 'play' : 'pause');
   byId('pause').setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
 }
 byId('pause').onclick = () => { paused = !paused; schedule(); };
@@ -45,7 +45,7 @@ function openMaterial(item) {
 for (const item of materials) {
   const card = document.createElement('button');
   card.className = 'card';
-  card.innerHTML = '<img loading="lazy" src="images/' + item.photo + '.webp" alt="' + item.alt + '"><span>' + item.name + '<small aria-hidden="true">+</small></span>';
+  card.innerHTML = '<img loading="lazy" src="images/' + item.photo + '.webp" alt="' + item.alt + '"><span>' + item.name + '<small>' + icon('plus') + '</small></span>';
   card.onclick = () => openMaterial(item);
   byId('cards').append(card);
 }
@@ -123,3 +123,4 @@ byId('copy').onclick = async () => {
     byId('copyStatus').textContent = 'Message selected. Use Copy to copy it.';
   }
 };
+
