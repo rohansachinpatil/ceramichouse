@@ -11,10 +11,11 @@ footer{background:#121210}footer h2{font-size:clamp(55px,7.5vw,125px);margin-top
 @media(max-width:700px){.utility{min-height:30px;font-size:12px}.utility>div{gap:12px}.mastrow{min-height:61px;gap:4px}.mastrow .brand{font-size:clamp(22px,5.6vw,31px)}.mastactions{gap:0}.mastactions a,.mastactions button,.masthead #headerSearch button{min-width:39px;height:44px}.masthead #headerSearch{width:auto;border:0;margin-left:auto}.masthead #headerQuery{display:none}.mastrow .brand{margin-right:0}section,footer{scroll-margin-top:94px}}@media(max-width:360px){.utility [lang]{display:none}.utility>div{gap:8px}}
 
 /* Catalog typography and borderless navigation */
-.mastrow,.masthead.solid .mastrow{background:#fff;color:#000;border:0}
-.mastrow .brand,.panelhead strong{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:400;letter-spacing:-.055em;color:#000}
+.mastrow{background:rgba(36,37,34,.56);color:#fff;border:0;transition:background .2s ease,color .2s ease}.masthead.solid .mastrow{background:#fff;color:#000;border-bottom:1px solid #27231825}
+.mastrow .brand,.panelhead strong{font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:400;letter-spacing:-.055em;color:inherit}
 .mastrow .brand span{color:inherit}
 .masthead #headerSearch,.hero-foot,.card span,.menu-bottom,.searchline,.footlinks,.base,.tones button,.bag-row,#products button,.cta,.enquire{border:0}
+.mastrow #headerQuery::placeholder{color:rgba(255,255,255,.78)}.masthead.solid .mastrow #headerQuery::placeholder{color:#5d5951}
 .eyebrow b,.legend i{display:none}
 .library,#samples{color:#000;background:#fff}
 .library .intro h2,#samples h2{font-family:"Times New Roman",Times,serif;font-weight:400;font-size:clamp(24px,2.4vw,36px);line-height:1.12;letter-spacing:-.035em;text-transform:uppercase}
