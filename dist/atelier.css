@@ -82,3 +82,9 @@ main :is(h1,h2) em{font-style:normal}
 .hero,.shop-intro,.setting,footer{color:white}
 footer .footlinks strong{color:white}.footlinks a,.footlinks button{font-size:14px}
 @media(max-width:700px){.mastrow{padding-inline:17px}.library .intro p,#samples .intro p,.interiors figcaption p{margin-top:8px}.card span,#products h3{font-size:16px}}
+.arrival{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;color:#101010;pointer-events:none;animation:arrival-exit .48s ease 1s both}
+.arrival span{font:400 clamp(30px,4vw,56px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.055em;animation:arrival-word .65s ease-out both}
+@keyframes arrival-word{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes arrival-exit{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.arrival{display:none}}
+body:focus-within .arrival{display:none}
