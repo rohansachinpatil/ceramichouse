@@ -24,6 +24,7 @@ function search() {
   const query = byId('search').value.trim().toLowerCase();
   const matches = materials.filter(item => item.name.toLowerCase().includes(query));
   byId('results').replaceChildren();
+  if (!query) return;
   for (const item of matches) {
     const button = document.createElement('button');
     button.textContent = item.name;
