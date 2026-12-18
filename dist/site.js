@@ -5,9 +5,9 @@ const materials = [
   { name: 'Porcelain tones', photo: 'porcelain', alt: 'Interior passage finished in pale stone-look tiles', text: 'A pale, stone-like pattern runs from tile to tile. Narrow joints give the passage a quiet, continuous rhythm.' }
 ];
 const slides = [
-  ['hero','Stone in','stillness.','Textured stone'],
-  ['marble','Lines in','marble.','Veined marble'],
-  ['porcelain','Light on','porcelain.','Porcelain tones']
+  ['rug-interior.jpg','Rugs for a distinctive atmosphere','','Woven textures'],
+  ['marble.webp','Lines in','marble.','Veined marble'],
+  ['porcelain.webp','Light on','porcelain.','Porcelain tones']
 ];
 let current = 0;
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,10 +15,11 @@ let timer;
 function showSlide(index) {
   current = (index + slides.length) % slides.length;
   const [photo, first, second, label] = slides[current];
-  document.querySelector('.scene').style.backgroundImage = 'url(images/' + photo + '.webp)';
+  document.querySelector('.scene').style.backgroundImage = 'url(images/' + photo + ')';
   const emphasis = document.createElement('em');
   emphasis.textContent = second;
-  byId('title').replaceChildren(first, document.createElement('br'), emphasis);
+  byId('title').replaceChildren(first);
+  if (second) byId('title').append(document.createElement('br'), emphasis);
   byId('label').textContent = label;
   byId('counter').textContent = '0' + (current + 1) + ' / 03';
 }

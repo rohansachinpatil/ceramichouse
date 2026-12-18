@@ -33,3 +33,9 @@ footer{background:#121210}footer h2{font-size:clamp(55px,7.5vw,125px);margin-top
  .card img{aspect-ratio:0.85}
  .card span,#products h3,#products p{font-size:13px}
 }
+.hero .scene{background-image:url(images/rug-interior.jpg);background-position:center center}
+.hero .feature{position:relative;display:grid;justify-items:start;align-content:center;align-self:start;margin:auto 0;padding:136px 0 64px;max-width:100%}
+.hero .feature .eyebrow{display:none}
+.hero h1{font:400 clamp(40px,5.4vw,86px)/.99 "Times New Roman",Times,serif;letter-spacing:-.042em;text-transform:uppercase;max-width:11ch;margin:0 0 26px;text-wrap:balance}
+.hero .cta{padding:14px 22px;background:white;color:black;font:400 16px/1.25 Arial,sans-serif;border:0}
+@media(max-width:700px){.hero .feature{padding:106px 0 55px}.hero h1{font-size:clamp(36px,9vw,56px)}}
