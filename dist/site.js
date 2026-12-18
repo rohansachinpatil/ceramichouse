@@ -81,7 +81,7 @@ byId('brief').onsubmit = event => {
   event.preventDefault();
   const tone = byId('preferred').value;
   const preference = tone === 'Still exploring' ? 'I am still exploring colours.' : 'I am interested in ' + tone.toLowerCase() + ' tones.';
-  byId('message').value = ['Hello Ceramic House, I am planning a project for my ' + byId('space').value.toLowerCase() + '.', preference, byId('notes').value.trim(), 'Could you help me explore suitable finishes?'].filter(Boolean).join(' ');
+  byId('message').value = ['Hello Arch House, I am planning a project for my ' + byId('space').value.toLowerCase() + '.', preference, byId('notes').value.trim(), 'Could you help me explore suitable finishes?'].filter(Boolean).join(' ');
   byId('prepared').hidden = false;
   byId('copyStatus').textContent = '';
   byId('message').focus();

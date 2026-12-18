@@ -90,3 +90,7 @@ footer .footlinks strong{color:white}.footlinks a,.footlinks button{font-size:14
 @keyframes arrival-exit{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.arrival{display:none}}
 body:focus-within .arrival{display:none}
+footer h2{font-size:clamp(30px,3.6vw,54px)}
+footer p,footer .enquire{font-size:14px}
+footer .eyebrow,footer .footlinks strong,footer .footlinks a,footer .footlinks button{font-size:13px}
+footer .base{font-size:12px}
